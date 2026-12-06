@@ -11,7 +11,7 @@ from pncp_price.export import export_all, swap_in
 from pncp_price.group import group_items
 from pncp_price.ingest import fetch_results
 from pncp_price.normalize import assign_category, load_categories
-from pncp_price.units import exclusion_reason, to_base_price
+from pncp_price.units import price_or_reason
 
 
 def run(since: date, until: date, out: Path, cache: Path, fetch=fetch_results, refresh_days: int = 0) -> dict:
@@ -21,11 +21,12 @@ def run(since: date, until: date, out: Path, cache: Path, fetch=fetch_results, r
         raw = fetch(since - timedelta(days=60), until, cache, refresh_days=refresh_days)  # recon: pull by inclusion date, then cut by result date
         df = raw.filter(pl.col("purchase_date").is_between(since, until))
         rows = df.to_dicts()
-        reasons = [exclusion_reason(r, cats) for r in rows]
+        priced = [price_or_reason(r, cats) for r in rows]  # one pass: price and reason share the category/item work
+        reasons = [why for _, why in priced]
         keep = [i for i, why in enumerate(reasons) if why in (None, "unit_unparsed")]
         df = df.with_columns(
             pl.Series("category", [assign_category(r["description"] or "", r["catmat"], cats) for r in rows], dtype=pl.Utf8),
-            pl.Series("base_price", [to_base_price(r, cats) for r in rows], dtype=pl.Float64),
+            pl.Series("base_price", [price for price, _ in priced], dtype=pl.Float64),
         )[keep]
         if not df.is_empty():
             df = group_items(df)

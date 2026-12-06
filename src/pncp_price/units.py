@@ -2,7 +2,7 @@
 import re
 from dataclasses import dataclass
 
-from pncp_price.normalize import _has, assign_category, normalize_text
+from pncp_price.normalize import _has, assign_category, norm_keyword, normalize_text
 
 PACKS = ("caixa", "pacote", "fardo", "kit")
 # unit word -> (dimension, multiplier to the base unit)
@@ -59,13 +59,13 @@ def parse_unit(description: str, unit: str, item_type_base_unit: str, abbreviati
 def match_item(description: str, category: str, categories: dict) -> dict | None:
     text = normalize_text(description or "", categories["abbreviations"])
     for item in categories[category]["items"]:
-        has = lambda ks: any(_has(text, normalize_text(k, {})) for k in ks)  # noqa: E731
+        has = lambda ks: any(_has(text, norm_keyword(k)) for k in ks)  # noqa: E731
         if has(item["keywords"]) and not has(item.get("exclude_keywords", [])):
             return item
     return None
 
 
-def _price_or_reason(row: dict, categories: dict) -> tuple[float | None, str | None]:
+def price_or_reason(row: dict, categories: dict) -> tuple[float | None, str | None]:
     desc = row.get("description") or ""
     cat = assign_category(desc, row.get("catmat"), categories)
     if cat is None:
@@ -90,8 +90,8 @@ def _price_or_reason(row: dict, categories: dict) -> tuple[float | None, str | N
 
 
 def to_base_price(row: dict, categories: dict) -> float | None:
-    return _price_or_reason(row, categories)[0]
+    return price_or_reason(row, categories)[0]
 
 
 def exclusion_reason(row: dict, categories: dict) -> str | None:
-    return _price_or_reason(row, categories)[1]
+    return price_or_reason(row, categories)[1]
