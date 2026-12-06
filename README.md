@@ -6,7 +6,7 @@ Brazilian public buyers must justify estimated prices with market research (Lei 
 
 ## Demo
 
-**Live:** https://pncp-price-check.vercel.app (data: November 2026 sample; 12-month refresh pending)
+**Live:** https://pncp-price-check.vercel.app (data: last 12 months, 1,276 item groups)
 
 ## How it works
 
@@ -43,11 +43,11 @@ These scores are **in-sample**: the rules were written while looking at the same
 
 Generated 2026-12-06 (`site/data/meta.json`):
 
-- Window: 2026-11-01 to 2026-11-30
-- Rows pulled: 195,570
-- Rows in window: 79,258
-- Rows priced: 1,952
-- Rows with unit not parsed: 960
+- Window: 2025-12-06 to 2026-12-06
+- Rows pulled: 1,692,812
+- Rows in window: 1,523,553
+- Rows priced: 47,876
+- Rows with unit not parsed: 11,014
 
 ## Limitations
 
