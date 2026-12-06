@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como calculamos — pesquisa de preços públicos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">Pesquisa de preços públicos</a></header>
+<main>
+  <h1>Como calculamos</h1>
+  <h2>Fonte dos dados</h2>
+  <p>Dados abertos de compras do Compras.gov.br / PNCP (Portal Nacional de Contratações Públicas), previstos na Lei 14.133/2021. Período atual: <span id="window">carregando…</span>.</p>
+  <h2>Unidades</h2>
+  <p>Os preços são convertidos para uma unidade base: unidade, kg ou litro. Compras cuja unidade não pôde ser interpretada ficam de fora.</p>
+  <h2>Agrupamento</h2>
+  <p>Compras do mesmo item e com as mesmas características principais (por exemplo, tipo, capacidade, cor) são reunidas em um grupo, por regras de texto sobre a descrição oficial do catálogo. A precisão das regras é medida contra rótulos revisados manualmente pelo responsável. Grupos com sinal de mistura aparecem marcados como “agrupamento incerto”.</p>
+  <h2>Faixa de preço</h2>
+  <p>Mostramos a mediana e o intervalo entre o 1º e o 3º quartis (P25–P75) dos preços por unidade base. Preços muito distantes dos demais são separados pelo critério de Tukey (1,5 × intervalo interquartil) aplicado ao logaritmo do preço; eles aparecem na seção “Fora da faixa”, sem juízo de valor, e não entram no cálculo.</p>
+  <h2>Mínimo de três compras</h2>
+  <p>Só mostramos faixa quando há pelo menos 3 compras utilizáveis, seguindo a prática da IN 65/2021 (mínimo de três preços; menos que isso exige justificativa).</p>
+  <h2>Limitações</h2>
+  <ul>
+    <li>Apenas bens comuns; serviços e itens muito específicos não estão cobertos.</li>
+    <li>Os dados têm até uma semana de defasagem.</li>
+    <li>Os grupos podem estar errados: confira sempre as compras de origem, listadas em cada item com link para o PNCP.</li>
+  </ul>
+</main>
+<footer></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

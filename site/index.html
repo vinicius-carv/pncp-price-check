@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesquisa de preços — compras públicas</title>
+<meta name="description" content="Faixa de preço de referência a partir de compras públicas reais, com link para cada compra.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">Pesquisa de preços públicos</a></header>
+<main>
+  <h1>Qual item você quer pesquisar?</h1>
+  <p class="lead">Faixa de preço de referência calculada a partir de compras públicas reais (PNCP), com cada número ligado às compras de origem — para você citar na pesquisa de preços (Lei 14.133, art. 23).</p>
+  <label for="q">Buscar item</label>
+  <input id="q" type="search" placeholder="ex.: caneta, café, papel A4" autocomplete="off">
+  <p id="status" role="status" aria-live="polite" class="lead"></p>
+  <ul id="results" class="results"></ul>
+</main>
+<footer></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

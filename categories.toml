@@ -1,0 +1,224 @@
+# Category config. Adding a category = adding a table here (no code change).
+# Keywords are matched on normalised text (lowercase, no accents), whole words/phrases, optional plural "s".
+# price_bounds = [min, max] plausible BRL per base_unit (un | kg | l).
+
+[abbreviations]
+"esf." = "esferografica"
+"cx" = "caixa"
+"cx." = "caixa"
+"c/" = "com"
+"pct" = "pacote"
+"pct." = "pacote"
+"un" = "unidade"
+"und" = "unidade"
+"und." = "unidade"
+"un." = "unidade"
+"resma" = "resma"
+"lt" = "litro"
+"lts" = "litros"
+"kg." = "kg"
+"gr" = "g"
+"s/" = "sem"
+"p/" = "para"
+"descart." = "descartavel"
+
+[escritorio]
+keywords = ["caneta", "lapis", "borracha", "papel sulfite", "papel a4", "grampeador", "grampo", "clipe", "clips", "pasta suspensa", "pasta arquivo", "envelope", "fita adesiva", "cola branca", "tesoura", "marca texto", "caderno", "bloco de notas", "post it", "toner", "cartucho de tinta", "prancheta", "perfurador", "apontador", "corretivo", "etiqueta adesiva"]
+exclude_keywords = ["servico", "manutencao", "locacao", "instalacao", "recarga", "outsourcing"]
+catmat_prefixes = []
+
+[[escritorio.items]]
+name = "caneta esferografica"
+title = "Caneta esferográfica"
+keywords = ["caneta esferografica", "caneta"]
+exclude_keywords = ["marca texto", "marcador", "hidrografica", "pincel", "porta lapis", "porta caneta", "apontador",
+  # context phrases: medical/cautery/drawing/permanent pens and non-pen items that mention "caneta"
+  "uso medico", "dermatografico", "marcacao cirurgica", "caneta de marcacao", "cauterizacao", "bisturi", "caneta permanente", "caneta desenho", "nanquim", "retroprojetor", "formato caneta", "apagar caneta", "caneta tinteiro", "contendo caneta", "corretivo", "caneta corretiva", "brinde"]
+base_unit = "un"
+price_bounds = [0.3, 30.0]
+
+[[escritorio.items]]
+name = "papel sulfite a4"
+title = "Papel sulfite A4"
+keywords = ["papel sulfite", "papel a4"]
+exclude_keywords = ["livro", "cheque", "lembrete", "bloco", "toner", "cartucho", "cilindro", "fotocondutor", "tinta"]
+base_unit = "un"   # per resma (500 sheets)
+unit_label = "resma"
+price_bounds = [12.0, 80.0]
+
+[[escritorio.items]]
+name = "lapis"
+title = "Lápis"
+keywords = ["lapis"]
+exclude_keywords = ["apontador", "porta lapis", "toner"]
+base_unit = "un"
+price_bounds = [0.2, 15.0]
+
+[[escritorio.items]]
+name = "grampeador"
+title = "Grampeador"
+keywords = ["grampeador"]
+exclude_keywords = ["toner"]
+base_unit = "un"
+price_bounds = [5.0, 250.0]
+
+[[escritorio.items]]
+name = "fita adesiva"
+title = "Fita adesiva"
+keywords = ["fita adesiva"]
+exclude_keywords = ["toner", "uso cutaneo", "esparadrapo", "microporosa", "microperfurada", "hipoalergenica", "cirurgic", "sutura", "autoclave", "indicador quimico", "placa identificacao", "rotuladora", "microscopia", "dispenser", "dispensador", "suporte para fita", "porta fita", "demarcacao de solo"]
+base_unit = "un"
+price_bounds = [0.8, 60.0]
+
+[[escritorio.items]]
+name = "toner"
+title = "Toner"
+keywords = ["toner"]
+base_unit = "un"
+price_bounds = [30.0, 3000.0]
+
+[limpeza]
+keywords = ["detergente", "desinfetante", "agua sanitaria", "sabao", "sabonete", "alcool", "esponja", "vassoura", "rodo", "pano de chao", "papel higienico", "papel toalha", "saco de lixo", "luva de limpeza", "limpador", "multiuso", "cloro", "amaciante", "balde", "flanela"]
+exclude_keywords = ["servico", "manutencao", "locacao", "instalacao", "dedetizacao", "prestacao"]
+catmat_prefixes = []
+
+# Items are tried in order: a named product (bleach) comes before the broader use words
+# its descriptions often mention ("desinfetante", "detergente").
+[[limpeza.items]]
+name = "agua sanitaria"
+title = "Água sanitária"
+keywords = ["agua sanitaria"]
+base_unit = "l"
+price_bounds = [1.0, 30.0]
+
+[[limpeza.items]]
+name = "detergente liquido"
+title = "Detergente líquido"
+keywords = ["detergente"]
+exclude_keywords = ["enzimatico", "acido", "industrial", "hidroxido de sodio", "detergente alcalino"]
+base_unit = "l"
+price_bounds = [1.5, 40.0]
+
+[[limpeza.items]]
+name = "desinfetante"
+title = "Desinfetante"
+keywords = ["desinfetante"]
+base_unit = "l"
+price_bounds = [1.5, 60.0]
+
+[[limpeza.items]]
+name = "alcool"
+title = "Álcool"
+keywords = ["alcool"]
+exclude_keywords = ["reagente", "anidro", "absoluto", "metilico", "propilico", "isopropilico"]
+base_unit = "l"
+price_bounds = [3.0, 80.0]
+
+[[limpeza.items]]
+name = "papel higienico"
+title = "Papel higiênico"
+keywords = ["papel higienico"]
+base_unit = "un"   # per roll
+unit_label = "rolo"
+price_bounds = [0.3, 15.0]
+
+[[limpeza.items]]
+name = "saco de lixo"
+title = "Saco de lixo"
+keywords = ["saco de lixo"]
+base_unit = "un"
+price_bounds = [0.05, 5.0]
+
+[perifericos_ti]
+keywords = ["mouse", "teclado", "headset", "webcam", "pen drive", "pendrive", "cabo hdmi", "cabo usb", "cabo de rede", "monitor", "hd externo", "fone de ouvido", "mousepad", "adaptador usb", "nobreak", "estabilizador", "carregador"]
+exclude_keywords = ["servico", "manutencao", "locacao", "instalacao", "licenca", "software", "suporte tecnico"]
+catmat_prefixes = []
+
+[[perifericos_ti.items]]
+name = "mouse"
+title = "Mouse"
+keywords = ["mouse"]
+exclude_keywords = ["kit", "conjunto", "pad", "apoio", "assistiva", "adaptado"]
+base_unit = "un"
+price_bounds = [8.0, 400.0]
+
+[[perifericos_ti.items]]
+name = "teclado"
+title = "Teclado"
+keywords = ["teclado"]
+exclude_keywords = ["kit", "conjunto", "apoio", "painel comando", "assistiva", "telefone"]
+base_unit = "un"
+price_bounds = [15.0, 600.0]
+
+[[perifericos_ti.items]]
+name = "headset"
+title = "Headset"
+keywords = ["headset", "fone de ouvido"]
+exclude_keywords = ["telefone"]
+base_unit = "un"
+price_bounds = [15.0, 800.0]
+
+[[perifericos_ti.items]]
+name = "webcam"
+title = "Webcam"
+keywords = ["webcam"]
+base_unit = "un"
+price_bounds = [40.0, 1500.0]
+
+[[perifericos_ti.items]]
+name = "pen drive"
+title = "Pen drive"
+keywords = ["pen drive", "pendrive"]
+base_unit = "un"
+price_bounds = [15.0, 500.0]
+
+[[perifericos_ti.items]]
+name = "monitor"
+title = "Monitor"
+keywords = ["monitor"]
+exclude_keywords = ["cabo para monitor", "suporte para monitor", "cabo de conexao", "cabo dvi", "cabo vga", "monitor cardiaco", "frequencia cardiaca", "bateria recarregavel", "camera digital", "equipamento medico", "mesa audio"]
+base_unit = "un"
+price_bounds = [400.0, 8000.0]
+
+[copa]
+keywords = ["cafe", "acucar", "agua mineral", "garrafao", "copo descartavel", "copo plastico", "filtro de papel", "cha", "adocante", "leite em po", "achocolatado", "biscoito", "guardanapo"]
+exclude_keywords = ["servico", "manutencao", "locacao", "instalacao", "maquina", "bebedouro", "cafeteira", "fornecimento de refeicao"]
+catmat_prefixes = []
+
+[[copa.items]]
+name = "cafe"
+title = "Café"
+keywords = ["cafe"]
+exclude_keywords = ["kit lanche", "lanche"]
+base_unit = "kg"
+price_bounds = [10.0, 150.0]
+
+[[copa.items]]
+name = "acucar"
+title = "Açúcar"
+keywords = ["acucar"]
+exclude_keywords = ["pao", "bolo", "biscoito", "cereal", "doce de", "confeitado", "farinha", "bolacha"]
+base_unit = "kg"
+price_bounds = [1.5, 20.0]
+
+[[copa.items]]
+name = "agua mineral"
+title = "Água mineral"
+keywords = ["agua mineral", "garrafao"]
+exclude_keywords = ["vazio", "alca para"]
+base_unit = "l"
+price_bounds = [0.2, 15.0]
+
+[[copa.items]]
+name = "copo descartavel"
+title = "Copo descartável"
+keywords = ["copo descartavel", "copo plastico"]
+base_unit = "un"
+price_bounds = [0.02, 3.0]
+
+[[copa.items]]
+name = "filtro de papel"
+title = "Filtro de papel"
+keywords = ["filtro de papel"]
+base_unit = "un"
+price_bounds = [0.02, 15.0]

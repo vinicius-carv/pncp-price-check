@@ -1,0 +1,16 @@
+{
+ "generated_at": "2026-12-06T15:05:55.030411+00:00",
+ "window": {
+  "since": "2026-11-01",
+  "until": "2026-11-30"
+ },
+ "rows_pulled": 195570,
+ "rows_kept": 79258,
+ "rows_priced": 1952,
+ "excluded_by_reason": {
+  "no_category": 67361,
+  "no_item": 8079,
+  "out_of_bounds": 906,
+  "unit_unparsed": 960
+ }
+}
