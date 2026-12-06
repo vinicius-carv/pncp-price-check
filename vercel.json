@@ -1,5 +1,7 @@
 {
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
   "outputDirectory": "site",
-  "buildCommand": null,
   "cleanUrls": false
 }
