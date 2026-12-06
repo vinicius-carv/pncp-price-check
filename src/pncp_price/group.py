@@ -128,10 +128,10 @@ def group_items(df: pl.DataFrame) -> pl.DataFrame:
     ids = {k: f"g{i}" for i, k in enumerate(dict.fromkeys(keys))}
     group_id = [ids[k] for k in keys]
 
-    canon = {}
-    for g in set(group_id):
-        names = Counter(n for n, x in zip(norm, group_id) if x == g)
-        canon[g] = min(names, key=lambda n: (-names[n], len(n)))
+    counts: dict[str, Counter] = {}
+    for n, g in zip(norm, group_id):  # one pass; per-group scans were O(rows x groups)
+        counts.setdefault(g, Counter())[n] += 1
+    canon = {g: min(names, key=lambda n: (-names[n], len(n))) for g, names in counts.items()}
     return df.with_columns(
         pl.Series("item", [r["item"] for r in rows], dtype=pl.Utf8),
         pl.Series("group_id", group_id, dtype=pl.Utf8),
