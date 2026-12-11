@@ -29,7 +29,7 @@ function pager({ page, pages }, go) {
 
 function footer() {
   $('footer').append(el('p', {}, el('a', { href: 'como-calculamos.html' }, 'Como calculamos'), ' · ',
-    el('a', { href: `${REPO}/tree/main/mcp#readme` }, 'Usar com seu agente de IA (MCP)'), ' · ',
+    el('a', { href: 'https://github.com/vinicius-carv/mcp-pncp-precos#readme' }, 'Usar com seu agente de IA (MCP)'), ' · ',
     el('a', { href: REPO }, 'GitHub')));
   return getJson('data/meta.json').then((m) => {
     $('footer p').prepend(`Dados gerados em ${new Date(m.generated_at).toLocaleString('pt-BR')}. `);

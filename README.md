@@ -10,13 +10,13 @@ Brazilian public buyers must justify estimated prices with market research (Lei 
 
 ## Use it from an AI agent (MCP)
 
-`mcp/` is a small MCP server (tools: `search_items`, `get_item_prices`, `get_dataset_info`) that reads the same public JSON the site serves and applies the same search and statistics. With [uv](https://docs.astral.sh/uv/) installed:
+[mcp-pncp-precos](https://github.com/vinicius-carv/mcp-pncp-precos) is an MCP server (tools: `item_search`, `item_prices`, `dataset_info`) that reads the same public JSON the site serves and applies the same search and statistics. With Node.js 22+:
 
 ```
-claude mcp add pncp-precos -- uvx --from "git+https://github.com/vinicius-carv/pncp-price-check#subdirectory=mcp" pncp-price-mcp
+claude mcp add pncp-precos -- npx -y @vinicius-carv/mcp-pncp-precos
 ```
 
-Other clients (Claude Desktop, Cursor) and details: [mcp/README.md](mcp/README.md) (pt-BR).
+Other clients (Claude Desktop, Cursor) and details: [its README](https://github.com/vinicius-carv/mcp-pncp-precos#readme). If you change `site/search.js` or `site/stats.js`, mirror the change there.
 
 ## How it works
 
@@ -73,7 +73,6 @@ Generated 2026-12-06 (`site/data/meta.json`):
 uv sync
 uv run pytest
 node --test "site/*.test.js"
-(cd mcp && uv run pytest)
 
 # build the data (first pull is slow; pages are cached in data/cache)
 uv run python -m pncp_price.pipeline --since 2026-11-01 --until 2026-11-30 --out site/data
