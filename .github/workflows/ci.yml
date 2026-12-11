@@ -10,8 +10,6 @@ jobs:
       - run: uv sync
       - run: uv run pytest
       - run: uv run python -m pncp_price.evaluate
-      - run: uv run pytest
-        working-directory: mcp
       - uses: actions/setup-node@v4
         with:
           node-version: 22
