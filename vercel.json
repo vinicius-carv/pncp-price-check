@@ -3,5 +3,13 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": "site",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "pncp-price-check.vercel.app" }],
+      "destination": "https://pncp.vinicius-carv.com.br/:path*",
+      "permanent": true
+    }
+  ]
 }
