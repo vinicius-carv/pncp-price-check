@@ -8,6 +8,16 @@ Brazilian public buyers must justify estimated prices with market research (Lei 
 
 **Live:** https://pncp.vinicius-carv.com.br (data: last 12 months, 1,276 item groups)
 
+## Use it from an AI agent (MCP)
+
+`mcp/` is a small MCP server (tools: `search_items`, `get_item_prices`, `get_dataset_info`) that reads the same public JSON the site serves and applies the same search and statistics. With [uv](https://docs.astral.sh/uv/) installed:
+
+```
+claude mcp add pncp-precos -- uvx --from "git+https://github.com/vinicius-carv/pncp-price-check#subdirectory=mcp" pncp-price-mcp
+```
+
+Other clients (Claude Desktop, Cursor) and details: [mcp/README.md](mcp/README.md) (pt-BR).
+
 ## How it works
 
 ```
@@ -63,6 +73,7 @@ Generated 2026-12-06 (`site/data/meta.json`):
 uv sync
 uv run pytest
 node --test "site/*.test.js"
+(cd mcp && uv run pytest)
 
 # build the data (first pull is slow; pages are cached in data/cache)
 uv run python -m pncp_price.pipeline --since 2026-11-01 --until 2026-11-30 --out site/data
