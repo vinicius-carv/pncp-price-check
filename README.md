@@ -8,6 +8,8 @@ Brazilian public buyers must justify estimated prices with market research (Lei 
 
 **Live:** https://pncp.vinicius-carv.com.br (data: last 12 months, 1,276 item groups)
 
+![Item page: median price, P25–P75 range and the source purchases, each linked to PNCP](docs/screenshot.png)
+
 ## Use it from an AI agent (MCP)
 
 [mcp-pncp-precos](https://github.com/vinicius-carv/mcp-pncp-precos) is an MCP server (tools: `item_search`, `item_prices`, `dataset_info`) that reads the same public JSON the site serves and applies the same search and statistics. With Node.js 22+:
